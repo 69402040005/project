@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="แบบฟอร์มสั่งซื้อรองเท้ามือสอง ร้านโครตเทพ">
+    <title>สั่งซื้อสินค้า | ร้านโครตเทพ</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Tahoma, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f4f4f4;
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        fieldset {
+            margin-top: 18px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        fieldset label {
+            font-weight: normal;
+        }
+
+        fieldset input {
+            width: auto;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<main>
+    <header>
+        <h1>แบบฟอร์มสั่งซื้อรองเท้า</h1>
+        <p>ร้านโครตเทพ รองเท้ามือสอง</p>
+        <nav aria-label="เมนูหลัก">
+            <a href="index.html">หน้าแรก</a> |
+            <a href="index.html#products">สินค้า</a> |
+            <a href="index.html#contact">ติดต่อร้าน</a>
+        </nav>
+    </header>
+    <p>แบบฟอร์มสาธิตสำหรับใบงาน ยังไม่เชื่อมระบบรับคำสั่งซื้อจริง กรุณาใช้ข้อมูลสมมุติในการทดสอบ</p>
+
+    <form action="#" method="post">
+
+        <label for="fullname">ชื่อ-นามสกุล</label>
+        <input type="text" id="fullname" name="fullname"
+               autocomplete="name" minlength="2" required>
+
+        <label for="phone">เบอร์โทรศัพท์</label>
+        <input type="tel" id="phone" name="phone"
+               autocomplete="tel" inputmode="tel"
+               title="กรอกเบอร์โทรศัพท์ 9–10 หลัก ขึ้นต้นด้วย 0"
+               pattern="0[0-9]{8,9}"
+               placeholder="เช่น 0812345678" aria-describedby="phone-help" required>
+        <small id="phone-help">กรอกตัวเลข 9–10 หลัก ขึ้นต้นด้วย 0</small>
+
+        <label for="email">อีเมล</label>
+        <input type="email" id="email" name="email"
+               autocomplete="email" inputmode="email" required>
+
+        <label for="address">ที่อยู่จัดส่ง</label>
+        <textarea id="address" name="address"
+                  autocomplete="street-address"
+                  minlength="10" rows="4" required></textarea>
+
+        <label for="shoe">เลือกสินค้า</label>
+        <select id="shoe" name="shoe" required>
+            <option value="">-- กรุณาเลือกรองเท้า --</option>
+            <option value="Nike">Nike - 1,080 บาท</option>
+            <option value="Adidas">Adidas - 1,080 บาท</option>
+            <option value="Converse">Converse - 1,080 บาท</option>
+        </select>
+
+        <label for="shoe_size">ขนาดรองเท้า (EU)</label>
+        <select id="shoe_size" name="shoe_size" required>
+            <option value="">-- กรุณาเลือกขนาด --</option>
+            <option value="36">36</option>
+            <option value="37">37</option>
+            <option value="38">38</option>
+            <option value="39">39</option>
+            <option value="40">40</option>
+            <option value="41">41</option>
+            <option value="42">42</option>
+            <option value="43">43</option>
+            <option value="44">44</option>
+            <option value="45">45</option>
+        </select>
+        <small>ขนาดที่เลือกเป็นความต้องการของลูกค้า ต้องตรวจสอบสินค้าคงเหลือกับร้านอีกครั้ง</small>
+
+        <label for="quantity">จำนวนคู่</label>
+        <input type="number" id="quantity" name="quantity"
+               min="1" max="10" value="1" inputmode="numeric" required>
+
+        <label for="delivery_date">วันที่ต้องการรับสินค้า (ถ้ามี)</label>
+        <input type="date" id="delivery_date" name="delivery_date">
+
+        <fieldset>
+            <legend>วิธีชำระเงิน</legend>
+
+            <label for="payment_transfer">
+                <input type="radio" id="payment_transfer" name="payment"
+                       value="โอนเงิน" required>
+                โอนเงิน
+            </label>
+
+            <label for="payment_cod">
+                <input type="radio" id="payment_cod" name="payment"
+                       value="เก็บเงินปลายทาง">
+                เก็บเงินปลายทาง
+            </label>
+        </fieldset>
+
+        <button type="submit">ส่งคำสั่งซื้อ</button>
+    </form>
+
+    <a class="back" href="index.html">กลับไปหน้าแรก</a>
+</main>
+<footer>
+    <address>
+        ร้านโครตเทพ รองเท้ามือสอง อ.เมืองกาญจนบุรี จ.กาญจนบุรี<br>
+        <a href="index.html#contact">ข้อมูลติดต่อร้าน</a>
+    </address>
+</footer>
+</body>
+</html>
